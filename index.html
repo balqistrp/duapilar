@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Percetakan Dua Pilar | Cetak Cepat & Rapi</title>
+  <meta name="description" content="Percetakan Dua Pilar melayani print, fotokopi, jilid, laminating, undangan, banner/stiker. Pesan mudah via WhatsApp." />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a33;
+      --muted:#b8c4e6;
+      --text:#eef2ff;
+      --accent:#5eead4;
+      --accent2:#60a5fa;
+      --border: rgba(255,255,255,.10);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 10% 0%, rgba(96,165,250,.25), transparent 60%),
+                  radial-gradient(900px 600px at 90% 10%, rgba(94,234,212,.18), transparent 55%),
+                  var(--bg);
+      line-height:1.6;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 18px}
+    .nav{
+      position:sticky; top:0; z-index:20;
+      background: rgba(11,18,32,.65);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+    }
+    .brand{display:flex; gap:10px; align-items:center; font-weight:700}
+    .logo{
+      width:36px; height:36px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      box-shadow: 0 10px 30px rgba(96,165,250,.15);
+    }
+    .nav-links{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+    .nav-links a{
+      padding:8px 10px; border-radius:10px; color:var(--muted);
+    }
+    .nav-links a:hover{background: rgba(255,255,255,.06); color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn:hover{background: rgba(255,255,255,.10)}
+    .btn-primary{
+      border:none;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color:#04101a;
+      box-shadow: 0 12px 30px rgba(94,234,212,.12);
+    }
+    .btn-primary:hover{filter: brightness(1.05)}
+    .hero{
+      padding:48px 0 22px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .hero h1{
+      font-size: clamp(28px, 3.2vw, 46px);
+      line-height:1.1;
+      margin: 8px 0 12px;
+      letter-spacing:-.02em;
+    }
+    .hero p{color:var(--muted); margin:0 0 18px; font-size: 16px}
+    .pill-row{display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 20px}
+    .pill{
+      padding:8px 10px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background: rgba(255,255,255,.05);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .card{
+      background: rgba(15,26,51,.72);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:16px;
+    }
+    .card h3{margin:0 0 8px; font-size:16px}
+    .grid3{
+      display:grid; gap:14px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .grid2{
+      display:grid; gap:14px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .section{padding:18px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:10px; margin: 0 0 12px;
+    }
+    .section-title h2{margin:0; font-size:18px}
+    .section-title p{margin:0; color:var(--muted); font-size:13px}
+    .service{
+      display:flex; flex-direction:column; gap:10px;
+      min-height: 140px;
+    }
+    .service .meta{color:var(--muted); font-size:13px}
+    .price{
+      margin-top:auto;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      padding-top:10px;
+      border-top:1px dashed rgba(255,255,255,.14);
+      color:var(--muted);
+      font-size:13px;
+    }
+    table{
+      width:100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius: 14px;
+      border:1px solid var(--border);
+    }
+    th, td{
+      padding:12px 10px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      text-align:left;
+      vertical-align:top;
+      font-size:14px;
+    }
+    th{color:var(--muted); background: rgba(255,255,255,.04)}
+    tr:last-child td{border-bottom:none}
+    .steps{display:flex; flex-direction:column; gap:10px}
+    .step{
+      display:flex; gap:12px; align-items:flex-start;
+      padding:12px; border-radius:16px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+    }
+    .num{
+      width:28px; height:28px; border-radius:10px;
+      display:flex; align-items:center; justify-content:center;
+      background: rgba(94,234,212,.14);
+      color: var(--accent);
+      font-weight:700;
+      flex: 0 0 28px;
+    }
+    .step b{display:block; margin-bottom:2px}
+    .muted{color:var(--muted)}
+    .form{
+      display:grid; gap:10px;
+    }
+    .field{display:flex; flex-direction:column; gap:6px}
+    label{font-size:13px; color:var(--muted)}
+    input, select, textarea{
+      padding:11px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(11,18,32,.55);
+      color:var(--text);
+      outline:none;
+    }
+    input:focus, select:focus, textarea:focus{border-color: rgba(94,234,212,.45)}
+    textarea{min-height:100px; resize:vertical}
+    .form-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px}
+    .footer{
+      padding:26px 0 42px;
+      color:var(--muted);
+      border-top:1px solid var(--border);
+      margin-top: 18px;
+    }
+    .footer-grid{
+      display:grid; gap:14px;
+      grid-template-columns: 1.2fr .8fr;
+    }
+    .small{font-size:13px}
+    .badge{
+      display:inline-flex; gap:6px; align-items:center;
+      padding:7px 10px; border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .wa-float{
+      position:fixed; right:16px; bottom:16px;
+      z-index:40;
+      border:none;
+      padding:12px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:700;
+      color:#04101a;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 16px 40px rgba(94,234,212,.18);
+    }
+    .wa-float:hover{filter:brightness(1.05)}
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns: 1fr}
+      .grid3{grid-template-columns: 1fr}
+      .grid2{grid-template-columns: 1fr}
+      .footer-grid{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#beranda" class="brand">
+          <span class="logo" aria-hidden="true"></span>
+          <span>Percetakan Dua Pilar</span>
+        </a>
+        <nav class="nav-links" aria-label="Navigasi">
+          <a href="#layanan">Layanan</a>
+          <a href="#harga">Harga</a>
+          <a href="#cara-pesan">Cara Pesan</a>
+          <a href="#pesan">Pesan</a>
+          <a href="#kontak">Kontak</a>
+          <a class="btn btn-primary" href="#pesan">Pesan via WhatsApp</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="beranda" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <section>
+          <span class="badge">Cetak cepat • Rapi • Terjangkau</span>
+          <h1>Solusi cetak harian sampai kebutuhan event — mudah pesan via WhatsApp.</h1>
+          <p>
+            Percetakan Dua Pilar melayani print dokumen, fotokopi, jilid, laminating, undangan, stiker, banner/spanduk, dan kebutuhan cetak lainnya.
+            Kirim detail pesanan dan file, kami bantu dari desain sampai finishing.
+          </p>
+
+          <div class="pill-row">
+            <span class="pill">Print A4/A3</span>
+            <span class="pill">Jilid spiral/lem panas</span>
+            <span class="pill">Laminating</span>
+            <span class="pill">Undangan</span>
+            <span class="pill">Stiker & Banner</span>
+          </div>
+
+          <div class="form-actions">
+            <a class="btn btn-primary" href="#pesan">Buat Pesanan</a>
+            <a class="btn" href="#harga">Lihat Harga</a>
+          </div>
+
+          <p class="small muted" style="margin-top:10px">
+            Jam buka: <b>08.00–20.00</b> (bisa Anda ubah) • Estimasi selesai: tergantung jumlah & finishing
+          </p>
+        </section>
+
+        <aside class="card">
+          <h3>Kenapa Dua Pilar?</h3>
+          <div class="steps" style="margin-top:10px">
+            <div class="step">
+              <div class="num">1</div>
+              <div>
+                <b>Respon cepat</b>
+                <div class="muted small">Konfirmasi harga, waktu pengerjaan, dan opsi bahan.</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div>
+                <b>Kualitas rapi</b>
+                <div class="muted small">Hasil cetak jelas, potong presisi, finishing rapi.</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div>
+                <b>Pesan fleksibel</b>
+                <div class="muted small">Pesan via WhatsApp. File bisa menyusul (PDF/JPG/PNG).</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- LAYANAN -->
+  <section id="layanan" class="section">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Layanan Utama</h2>
+          <p>Daftar ini dapat Anda ganti sesuai layanan toko.</p>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card service">
+          <h3>Print Dokumen</h3>
+          <div class="meta">A4/A3 • Hitam/warna • HVS/Art paper</div>
+          <div class="price">
+            <span>Mulai dari</span>
+            <b>Rp 500 / lembar</b>
+          </div>
+        </div>
+
+        <div class="card service">
+          <h3>Fotokopi & Scan</h3>
+          <div class="meta">Fotokopi cepat • Scan ke email/WhatsApp</div>
+          <div class="price">
+            <span>Mulai dari</span>
+            <b>Rp 300 / lembar</b>
+          </div>
+        </div>
+
+        <div class="card service">
+          <h3>Jilid</h3>
+          <div class="meta">Spiral • Lem panas • Hard cover (opsional)</div>
+          <div class="price">
+            <span>Mulai dari</span>
+            <b>Rp 8.000</b>
+          </div>
+        </div>
+
+        <div class="card service">
+          <h3>Laminating</h3>
+          <div class="meta">A4/A3 • KTP • Doff/Glossy</div>
+          <div class="price">
+            <span>Mulai dari</span>
+            <b>Rp 5.000</b>
+          </div>
+        </div>
+
+        <div class="card service">
+          <h3>Undangan & Kartu</h3>
+          <div class="meta">Desain + cetak • Berbagai bahan & finishing</div>
+          <div class="price">
+            <span>Mulai dari</span>
+            <b>Rp 1.500 / pcs</b>
+          </div>
+        </div>
+
+        <div class="card service">
+          <h3>Stiker & Banner</h3>
+          <div class="meta">Stiker label • Vinyl • Banner/spanduk</div>
+          <div class="price">
+            <span>Mulai dari</span>
+            <b>Rp 25.000</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HARGA -->
+  <section id="harga" class="section">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Harga (Contoh)</h2>
+          <p>Silakan ubah agar sesuai harga toko Anda. Tambahkan catatan minimal order jika perlu.</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0">
+        <table aria-label="Tabel harga">
+          <thead>
+            <tr>
+              <th style="width:26%">Layanan</th>
+              <th style="width:20%">Harga Mulai</th>
+              <th>Catatan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Print A4 (Hitam)</b></td>
+              <td>Rp 500 / lembar</td>
+              <td class="muted">Harga tergantung ketebalan kertas & jumlah. File disarankan PDF.</td>
+            </tr>
+            <tr>
+              <td><b>Print A4 (Warna)</b></td>
+              <td>Rp 1.500 / lembar</td>
+              <td class="muted">Untuk hasil terbaik, gunakan mode warna CMYK bila tersedia.</td>
+            </tr>
+            <tr>
+              <td><b>Jilid Spiral</b></td>
+              <td>Rp 8.000</td>
+              <td class="muted">Bergantung tebal halaman (jumlah lembar).</td>
+            </tr>
+            <tr>
+              <td><b>Laminating A4</b></td>
+              <td>Rp 5.000</td>
+              <td class="muted">Tersedia glossy/doff (jika ada).</td>
+            </tr>
+            <tr>
+              <td><b>Stiker Label</b></td>
+              <td>Mulai Rp 25.000</td>
+              <td class="muted">Harga tergantung ukuran, bahan, dan jumlah.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="small muted" style="margin:10px 0 0">
+        Catatan: Harga dapat berubah sesuai bahan, ukuran, dan jumlah. Konfirmasi final via WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <!-- CARA PESAN -->
+  <section id="cara-pesan" class="section">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Cara Pesan</h2>
+          <p>Alur sederhana agar pelanggan paham prosesnya.</p>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="steps">
+            <div class="step">
+              <div class="num">1</div>
+              <div><b>Pilih layanan</b><div class="muted small">Tentukan ukuran, bahan, jumlah, dan finishing.</div></div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div><b>Kirim detail pesanan</b><div class="muted small">Isi form di bawah untuk otomatis ke WhatsApp.</div></div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div><b>Kirim file</b><div class="muted small">Kirim PDF/JPG/PNG via WhatsApp setelah chat terbuka.</div></div>
+            </div>
+            <div class="step">
+              <div class="num">4</div>
+              <div><b>Konfirmasi & pengerjaan</b><div class="muted small">Kami konfirmasi harga final dan estimasi selesai.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Tips agar hasil cetak maksimal</h3>
+          <ul class="muted small" style="margin:10px 0 0; padding-left:18px">
+            <li>File disarankan PDF, ukuran sudah sesuai (A4/A3/custom).</li>
+            <li>Untuk desain, gunakan resolusi tinggi (minimal 300 DPI).</li>
+            <li>Jika butuh potong/pasang mata ayam, tulis di catatan.</li>
+            <li>Jika ada deadline, tulis waktu ambil yang diinginkan.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PESAN -->
+  <section id="pesan" class="section">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Form Pesanan (Ke WhatsApp)</h2>
+          <p>Isi singkat. Setelah chat terbuka, Anda bisa kirim file.</p>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <form class="form" id="orderForm">
+            <div class="field">
+              <label for="nama">Nama</label>
+              <input id="nama" name="nama" placeholder="Contoh: Budi" required />
+            </div>
+
+            <div class="field">
+              <label for="wa">Nomor WhatsApp (opsional)</label>
+              <input id="wa" name="wa" placeholder="Contoh: 08xxxxxxxxxx" />
+            </div>
+
+            <div class="field">
+              <label for="layananSelect">Layanan</label>
+              <select id="layananSelect" name="layanan" required>
+                <option value="" selected disabled>Pilih layanan</option>
+                <option>Print Dokumen</option>
+                <option>Fotokopi</option>
+                <option>Scan</option>
+                <option>Jilid Spiral</option>
+                <option>Jilid Lem Panas</option>
+                <option>Laminating</option>
+                <option>Undangan/Kartu</option>
+                <option>Stiker</option>
+                <option>Banner/Spanduk</option>
+              </select>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label for="ukuran">Ukuran</label>
+                <input id="ukuran" name="ukuran" placeholder="A4 / A3 / Custom" />
+              </div>
+              <div class="field">
+                <label for="jumlah">Jumlah</label>
+                <input id="jumlah" name="jumlah" type="number" min="1" placeholder="Misal: 10" required />
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label for="bahan">Bahan (opsional)</label>
+                <input id="bahan" name="bahan" placeholder="HVS / Art paper / Vinyl / dll." />
+              </div>
+              <div class="field">
+                <label for="finishing">Finishing (opsional)</label>
+                <input id="finishing" name="finishing" placeholder="Laminating / Jilid / Potong / dll." />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="catatan">Catatan</label>
+              <textarea id="catatan" name="catatan" placeholder="Contoh: Print warna 1 sisi, butuh selesai hari ini jam 17.00."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="ambil">Metode Ambil</label>
+              <select id="ambil" name="ambil">
+                <option>Ambil di toko</option>
+                <option>Kirim (ongkir menyusul)</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Kirim ke WhatsApp</button>
+              <button type="button" class="btn" id="resetBtn">Reset</button>
+            </div>
+
+            <p class="small muted" style="margin:6px 0 0">
+              Setelah WhatsApp terbuka, kirim file (PDF/JPG/PNG) di chat yang sama.
+            </p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Kontak cepat</h3>
+          <p class="muted small" style="margin-top:8px">
+            Klik tombol WhatsApp untuk chat langsung, atau isi form agar format pesanan rapi.
+          </p>
+          <div class="form-actions" style="margin-top:12px">
+            <button class="btn btn-primary" type="button" onclick="openWhatsApp('Halo Percetakan Dua Pilar, saya mau tanya layanan dan harga.')">
+              Chat WhatsApp
+            </button>
+            <a class="btn" href="#kontak">Lihat alamat & jam buka</a>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0">
+
+          <h3>Jam Buka</h3>
+          <p class="muted small" style="margin:6px 0 0">
+            Senin–Minggu: 08.00–20.00<br>
+            (Silakan ubah sesuai toko Anda)
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" class="section">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Kontak</h2>
+          <p>Tambahkan alamat, nomor WhatsApp, dan peta lokasi.</p>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>Percetakan Dua Pilar</h3>
+          <p class="muted small" style="margin:6px 0 0">
+            Alamat: <b>Isi alamat toko Anda di sini</b><br>
+            WhatsApp: <b>Isi nomor WA Anda</b><br>
+            Email: <span class="muted">opsional</span>
+          </p>
+
+          <div class="form-actions" style="margin-top:12px">
+            <button class="btn btn-primary" type="button"
+              onclick="openWhatsApp('Halo Percetakan Dua Pilar, saya mau tanya lokasi dan jam buka.')">
+              Tanya via WhatsApp
+            </button>
+          </div>
+
+          <p class="small muted" style="margin-top:10px">
+            Tips: Untuk peta, buka Google Maps → Share → Embed a map → salin link iframe ke bagian peta di kanan.
+          </p>
+        </div>
+
+        <div class="card" style="padding:0; overflow:hidden">
+          <!-- GANTI IFRAME INI dengan embed Google Maps toko Anda -->
+          <iframe
+            title="Lokasi Percetakan Dua Pilar"
+            src="https://www.google.com/maps?q=-6.200000,106.816666&z=14&output=embed"
+            width="100%" height="320"
+            style="border:0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:10px">
+            <span class="logo" aria-hidden="true"></span>
+            <span>Percetakan Dua Pilar</span>
+          </div>
+          <div class="small">
+            Website sederhana untuk promosi layanan dan pemesanan via WhatsApp.
+          </div>
+        </div>
+        <div class="small">
+          <b>Catatan</b><br>
+          Harga & ketersediaan bahan dapat berubah. Konfirmasi final melalui WhatsApp.
+        </div>
+      </div>
+      <div class="small" style="margin-top:16px">
+        © <span id="year"></span> Percetakan Dua Pilar. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <button class="wa-float" type="button"
+    onclick="openWhatsApp('Halo Percetakan Dua Pilar, saya mau tanya layanan dan harga.')">
+    WhatsApp
+  </button>
+
+  <script>
+    // === WA NUMBER: ganti ini ===
+    const WHATSAPP_NUMBER = "62XXXXXXXXXX"; // contoh: 6281234567890 (tanpa +)
+
+    function openWhatsApp(message){
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank");
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const form = document.getElementById("orderForm");
+    const resetBtn = document.getElementById("resetBtn");
+
+    resetBtn.addEventListener("click", () => form.reset());
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nama = document.getElementById("nama").value.trim();
+      const wa = document.getElementById("wa").value.trim();
+      const layanan = document.getElementById("layananSelect").value.trim();
+      const ukuran = document.getElementById("ukuran").value.trim();
+      const jumlah = document.getElementById("jumlah").value.trim();
+      const bahan = document.getElementById("bahan").value.trim();
+      const finishing = document.getElementById("finishing").value.trim();
+      const catatan = document.getElementById("catatan").value.trim();
+      const ambil = document.getElementById("ambil").value.trim();
+
+      const lines = [
+        "Halo Percetakan Dua Pilar, saya mau pesan:",
+        "",
+        "Nama: " + nama,
+        wa ? ("No. WA: " + wa) : null,
+        "Layanan: " + layanan,
+        ukuran ? ("Ukuran: " + ukuran) : null,
+        "Jumlah: " + jumlah,
+        bahan ? ("Bahan: " + bahan) : null,
+        finishing ? ("Finishing: " + finishing) : null,
+        "Metode Ambil: " + ambil,
+        catatan ? ("Catatan: " + catatan) : null,
+        "",
+        "File akan saya kirim setelah ini (PDF/JPG/PNG)."
+      ].filter(Boolean);
+
+      openWhatsApp(lines.join("\n"));
+    });
+  </script>
+</body>
+</html>
